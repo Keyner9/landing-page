@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ negocio.nombre }} | Cortes y barba en Barranquilla</title>
+  <meta name="description" content="Barbería en Barranquilla: cortes clásicos, degradados y arreglo de barba. Agenda tu cita por WhatsApp.">
+  <meta property="og:title" content="{{ negocio.nombre }}">
+  <meta property="og:description" content="{{ negocio.eslogan }}. Agenda tu cita por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ url_for('inicio', _external=True) }}">
+  <meta property="og:image" content="{{ url_for('static', filename='img/hero.webp', _external=True) }}">
+  <meta property="og:locale" content="es_CO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#14120f">
+  <link rel="canonical" href="{{ url_for('inicio', _external=True) }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/logo.png') }}">
+  <link rel="preload" as="image" href="{{ url_for('static', filename='img/hero.webp') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+  <script type="application/ld+json">{{ datos | tojson }}</script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado__barra">
+      <a class="marca" href="#inicio">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="44" height="44">
+        <span>{{ negocio.nombre }}</span>
+      </a>
+
+      <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+
+      <nav id="menu" class="menu" aria-label="Principal">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#promocion">Promoción</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section id="inicio" class="portada">
+      <div class="contenedor portada__contenido">
+        <div>
+          <h1>{{ negocio.eslogan }}</h1>
+          <p>Cortes y arreglo de barba en Barranquilla. Escoges el día y la hora, nosotros te esperamos con la silla lista.</p>
+          <div class="acciones">
+            <a class="boton" href="#reserva">Agendar cita</a>
+            <a class="boton boton--borde" href="#servicios">Ver precios</a>
+          </div>
+        </div>
+        <img src="{{ url_for('static', filename='img/hero.webp') }}" alt="Interior de la barbería con sillas y espejos" width="640" height="520" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="nosotros" class="seccion" tabindex="-1">
+      <div class="contenedor angosto">
+        <h2>Nosotros</h2>
+        <p>Somos una barbería de barrio que empezó con una sola silla y muchas ganas de hacer las cosas bien. Hoy atendemos a niños, jóvenes y adultos con el mismo cuidado: escuchamos lo que quieres, te recomendamos y cuidamos cada detalle.</p>
+      </div>
+    </section>
+
+    <section id="servicios" class="seccion seccion--clara" tabindex="-1">
+      <div class="contenedor">
+        <h2>Servicios y precios</h2>
+        <div class="rejilla rejilla--servicios">
+          {% for servicio in servicios %}
+          <article class="tarjeta aparece">
+            <img src="{{ url_for('static', filename='img/' + servicio.imagen) }}" alt="{{ servicio.alt }}" width="600" height="400" loading="lazy">
+            <div class="tarjeta__cuerpo">
+              <h3>{{ servicio.nombre }}</h3>
+              <p>{{ servicio.descripcion }}</p>
+              <p class="precio">{{ servicio.precio }}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios" class="seccion">
+      <div class="contenedor">
+        <h2>Por qué venir</h2>
+        <div class="rejilla">
+          {% for beneficio in beneficios %}
+          <div class="ventaja aparece">
+            <h3>{{ beneficio.titulo }}</h3>
+            <p>{{ beneficio.texto }}</p>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div id="promocion" class="oferta aparece" tabindex="-1">
+          <div>
+            <h3>Martes y miércoles: corte y barba por $25.000</h3>
+            <p>Precio normal $30.000. Válido con cita previa.</p>
+          </div>
+          <a class="boton" href="#reserva" data-servicio="Corte y barba">Quiero la promo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="seccion seccion--clara" tabindex="-1">
+      <div class="contenedor">
+        <h2>Galería</h2>
+        <div class="rejilla rejilla--galeria">
+          {% for foto in galeria %}
+          <img class="aparece" src="{{ url_for('static', filename='img/' + foto.imagen) }}" alt="{{ foto.alt }}" width="600" height="600" loading="lazy">
+          {% endfor %}
+        </div>
+
+        <h2 class="subtitulo">Lo que dicen los clientes</h2>
+        <p class="nota">Testimonios ficticios, creados como ejemplo.</p>
+        <div class="rejilla">
+          {% for testimonio in testimonios %}
+          <figure class="testimonio aparece">
+            <blockquote>{{ testimonio.texto }}</blockquote>
+            <figcaption>{{ testimonio.nombre }} (ficticio)</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion" tabindex="-1">
+      <div class="contenedor contacto">
+        <div>
+          <h2>Contacto</h2>
+          <dl>
+            <dt>Teléfono</dt>
+            <dd><a href="tel:+{{ negocio.whatsapp }}">{{ negocio.telefono_visible }}</a></dd>
+            <dt>Horario</dt>
+            <dd>Lunes a sábado, 9:00 a. m. a 8:00 p. m.<br>Domingos, 9:00 a. m. a 2:00 p. m.</dd>
+            <dt>Ubicación</dt>
+            <dd><a href="https://www.google.com/maps/search/?api=1&query={{ negocio.direccion | urlencode }}" target="_blank" rel="noopener">{{ negocio.direccion }}</a></dd>
+            <dt>Redes sociales</dt>
+            <dd>
+              <a href="{{ negocio.instagram }}" target="_blank" rel="noopener">Instagram</a> ·
+              <a href="{{ negocio.facebook }}" target="_blank" rel="noopener">Facebook</a>
+            </dd>
+          </dl>
+        </div>
+
+        <form id="reserva" class="formulario" action="{{ url_for('reserva') }}" method="post" data-whatsapp="{{ negocio.whatsapp }}">
+          <h2>Agenda tu cita</h2>
+
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" minlength="3" maxlength="60" required aria-describedby="error-nombre">
+          <p class="error" id="error-nombre"></p>
+
+          <label for="telefono">Celular</label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="numeric" maxlength="16" pattern="[+]?[0-9 \-]{10,16}" required aria-describedby="error-telefono">
+          <p class="error" id="error-telefono"></p>
+
+          <label for="servicio">Servicio</label>
+          <select id="servicio" name="servicio" required aria-describedby="error-servicio">
+            <option value="">Selecciona uno</option>
+            {% for servicio in servicios %}
+            <option>{{ servicio.nombre }}</option>
+            {% endfor %}
+          </select>
+          <p class="error" id="error-servicio"></p>
+
+          <div class="formulario__fila">
+            <div>
+              <label for="fecha">Fecha</label>
+              <input id="fecha" name="fecha" type="date" required aria-describedby="error-fecha">
+              <p class="error" id="error-fecha"></p>
+            </div>
+            <div>
+              <label for="hora">Hora</label>
+              <input id="hora" name="hora" type="time" required aria-describedby="error-hora">
+              <p class="error" id="error-hora"></p>
+            </div>
+          </div>
+
+          <label for="comentario">Comentario (opcional)</label>
+          <textarea id="comentario" name="comentario" rows="3" maxlength="200"></textarea>
+
+          <button class="boton" type="submit">Enviar por WhatsApp</button>
+          <p class="aviso" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>{{ negocio.nombre }}</strong> · {{ negocio.eslogan }}</p>
+      <p>© <span id="anio">2026</span> Todos los derechos reservados. Negocio ficticio con fines académicos.</p>
+    </div>
+  </footer>
+
+  <a class="flotante" href="https://wa.me/{{ negocio.whatsapp }}?text={{ 'Hola, quiero información sobre sus servicios.' | urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
+</body>
+</html>
