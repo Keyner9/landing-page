@@ -99,7 +99,6 @@ TESTIMONIOS = [
     },
 ]
 
-
 CAMPOS_RESERVA = {
     "nombre": "Nombre",
     "telefono": "Celular",
@@ -154,7 +153,8 @@ def reserva():
     if comentario:
         lineas.append(f"Comentario: {comentario}")
 
-    return redirect(f"https://wa.me/{NEGOCIO['whatsapp']}?text={quote(chr(10).join(lineas))}")
+    mensaje = "\n".join(lineas)
+    return redirect(f"https://wa.me/{NEGOCIO['whatsapp']}?text={quote(mensaje)}")
 
 
 @app.route("/robots.txt")
