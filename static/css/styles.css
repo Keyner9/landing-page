@@ -393,6 +393,45 @@ a {
   font-weight: 600;
   text-decoration: none;
   box-shadow: 0 4px 12px rgb(0 0 0 / 30%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.flotante__icono {
+  flex-shrink: 0;
+}
+
+.js .flotante {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+}
+
+.js .flotante.mostrar {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.js .flotante.mostrar .flotante__icono {
+  animation: saludo 0.6s ease 0.4s;
+}
+
+@keyframes saludo {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  30% {
+    transform: rotate(-15deg) scale(1.15);
+  }
+
+  60% {
+    transform: rotate(10deg) scale(1.15);
+  }
 }
 
 .animar .aparece {
@@ -473,9 +512,17 @@ a {
     scroll-behavior: auto;
   }
 
-  .animar .aparece {
-    opacity: 1;
+  .animar .aparece,
+  .js .flotante {
     transform: none;
     transition: none;
+  }
+
+  .animar .aparece {
+    opacity: 1;
+  }
+
+  .js .flotante.mostrar .flotante__icono {
+    animation: none;
   }
 }

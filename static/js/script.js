@@ -151,4 +151,14 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll(".aparece").forEach((elemento) => observador.observe(elemento));
 }
 
+const botonWhatsapp = document.querySelector(".flotante");
+const portada = document.querySelector(".portada");
+
+function mostrarWhatsapp() {
+  botonWhatsapp.classList.toggle("mostrar", window.scrollY > portada.offsetHeight / 2);
+}
+
+window.addEventListener("scroll", mostrarWhatsapp, { passive: true });
+mostrarWhatsapp();
+
 document.querySelector("#anio").textContent = new Date().getFullYear();
